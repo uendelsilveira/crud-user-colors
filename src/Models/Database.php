@@ -12,7 +12,7 @@
 		private $pdo;
 		
 		private function __construct() {
-			$path = DB_PATH;
+			$path = \DB_PATH;
 			if (!file_exists(dirname($path))) {
 				mkdir(dirname($path), 0755, true);
 			}
