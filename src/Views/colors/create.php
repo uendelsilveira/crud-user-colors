@@ -1,5 +1,12 @@
+<?php
+/*
+ By Uendel Silveira
+ Developer Web
+ IDE: PhpStorm
+ Created: 21/11/2025 18:51:40
+*/
 
-<?php require_once __DIR__ . '/../layout.php'; ?>
+p require_once __DIR__ . '/../layout.php'; ?>
 
 <h1>New Color</h1>
 
