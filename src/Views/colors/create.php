@@ -1,10 +1,24 @@
+
 <?php require_once __DIR__ . '/../layout.php'; ?>
 
-<h1>Nova Cor</h1>
+<h1>New Color</h1>
 
 <form action="index.php?action=store_color" method="post">
-    <label for="name">Nome:</label>
+    <label for="name">Color Name:</label>
     <input type="text" name="name" id="name" required>
-    <br>
-    <button type="submit">Salvar</button>
+    
+    <div class="form-group">
+        <label for="hex_color">Color:</label>
+        <div class="color-picker-container">
+            <input type="color" name="hex_color" id="hex_color" value="#4f46e5" class="color-picker">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="index.php?action=list_color" class="btn btn-secondary">
+            Back
+        </a><button type="submit" class="btn btn-primary">
+ Save
+        </button>
+    </div>
 </form>

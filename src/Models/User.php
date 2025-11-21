@@ -66,4 +66,25 @@
 			}
 			$this->db->commit();
 		}
+	
+	public function paginate($page = 1, $perPage = 10) {
+		$offset = ($page - 1) * $perPage;
+		$stmt = $this->db->prepare('
+			SELECT u.*, COUNT(uc.color_id) as color_count
+			FROM users u
+			LEFT JOIN user_colors uc ON u.id = uc.user_id
+			GROUP BY u.id
+			ORDER BY u.id DESC
+			LIMIT :limit OFFSET :offset
+		');
+		$stmt->bindValue(':limit', $perPage, \PDO::PARAM_INT);
+		$stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+		$stmt->execute();
+		return $stmt->fetchAll(\PDO::FETCH_ASSOC);
 	}
+	
+	public function count() {
+		$stmt = $this->db->query('SELECT COUNT(*) as total FROM users');
+		return $stmt->fetch(\PDO::FETCH_ASSOC)['total'];
+	}
+}

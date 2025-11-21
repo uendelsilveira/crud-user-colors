@@ -21,71 +21,98 @@
 		private User $userModel;
 		private Color $colorModel;
 		
-		public function __construct() {
+		public function __construct()
+		{
 			$this->userModel = new User();
 			$this->colorModel = new Color();
 		}
 		
-		public function list() {
-			$users = $this->userModel->all();
-			view('users/list.php', ['users' => $users]);
+		public function list()
+		{
+			$page = max(1, intval($_GET['page'] ?? 1));
+			$perPage = 10;
+			$users = $this->userModel->paginate($page, $perPage);
+			$total = $this->userModel->count();
+			$totalPages = ceil($total / $perPage);
+			
+			view('users/list.php', [
+				'users' => $users,
+				'currentPage' => $page,
+				'totalPages' => $totalPages,
+				'total' => $total
+			]);
 		}
 		
-		public function create() {
+		public function create()
+		{
 			view('users/create.php');
 		}
 		
-		public function store() {
+		public function store()
+		{
 			$name = trim($_POST['name'] ?? '');
 			$email = trim($_POST['email'] ?? '');
 			if ($name === '' || $email === '') {
-				$_SESSION['error'] = 'Nome e email são obrigatórios';
+				$_SESSION['error'] = 'Name and email are required';
 				redirect('index.php?action=create');
 			}
 			$this->userModel->create(['name' => $name, 'email' => $email]);
-			redirect('index.php');
+			$_SESSION['success'] = 'User created successfully!';
+			redirect('index.php?action=list_user');
 		}
 		
-		public function edit() {
+		public function edit()
+		{
 			$id = intval($_GET['id'] ?? 0);
 			$user = $this->userModel->find($id);
-			if (!$user) redirect('index.php');
+			if (!$user) {
+				redirect('index.php?action=list_user');
+			}
 			view('users/edit.php', ['user' => $user]);
 		}
 		
-		public function update() {
+		public function update()
+		{
 			$id = intval($_POST['id'] ?? 0);
 			$name = trim($_POST['name'] ?? '');
 			$email = trim($_POST['email'] ?? '');
 			if ($name === '' || $email === '') {
-				$_SESSION['error'] = 'Nome e email são obrigatórios';
+				$_SESSION['error'] = 'Name and email are required';
 				redirect('index.php?action=edit&id=' . $id);
 			}
 			$this->userModel->update($id, ['name' => $name, 'email' => $email]);
-			redirect('index.php');
+			$_SESSION['success'] = 'User updated successfully!';
+			redirect('index.php?action=list_user');
 		}
 		
-		public function delete() {
+		public function delete()
+		{
 			$id = intval($_GET['id'] ?? 0);
 			$this->userModel->delete($id);
-			redirect('index.php');
+			$_SESSION['success'] = 'User deleted successfully!';
+			redirect('index.php?action=list_user');
 		}
 		
-		public function colors() {
+		public function colors()
+		{
 			$id = intval($_GET['id'] ?? 0);
 			$user = $this->userModel->find($id);
-			if (!$user) redirect('index.php');
+			if (!$user) {
+				redirect('index.php?action=list_user');
+			}
 			
 			$colors = $this->colorModel->all();
 			$userColorIds = $this->userModel->getColorIds($id);
 			view('users/colors.php', ['user' => $user, 'colors' => $colors, 'userColorIds' => $userColorIds]);
 		}
 		
-		public function syncColors() {
+		public function syncColors()
+		{
 			$id = intval($_POST['user_id'] ?? 0);
 			$colorIds = $_POST['colors'] ?? [];
 			$colorIds = array_map('intval', $colorIds);
 			$this->userModel->syncColors($id, $colorIds);
-			redirect('index.php');
+			$_SESSION['success'] = 'Colors updated successfully!';
+			redirect('index.php?action=list_user');
 		}
 	}
