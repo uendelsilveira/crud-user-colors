@@ -67,7 +67,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    animation: slideDown 0.3s ease;
+    animation: alertAutoHide 3.6s ease forwards;
     box-shadow: var(--shadow-md);
 }
 
@@ -106,6 +106,33 @@ body {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* Animação completa: aparece, permanece 3s e desaparece */
+@keyframes alertAutoHide {
+    /* 0-8%: Aparece (0.3s de 3.6s total) */
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    8% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* 8-92%: Permanece visível (3s) */
+    92% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* 92-100%: Desaparece (0.3s) */
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+        display: none;
     }
 }
 
