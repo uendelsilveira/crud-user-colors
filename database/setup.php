@@ -11,37 +11,52 @@ if (!defined('DB_PATH')) {
     define('DB_PATH', __DIR__ . '/db.sqlite');
 }
 
-require_once __DIR__ . '/../src/Models/Database.php';
-
-$pdo = \src\Models\Database::getInstance();
-
+// Create direct PDO connection (avoid loading Database class that might trigger loops)
+try {
+    $pdo = new PDO('sqlite:' . DB_PATH);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die('Connection failed: ' . $e->getMessage());
+}
 
 $pdo->exec('DROP TABLE IF EXISTS user_colors');
 $pdo->exec('DROP TABLE IF EXISTS users');
 $pdo->exec('DROP TABLE IF EXISTS colors');
+$pdo->exec('DROP TABLE IF EXISTS admins');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE
+    email VARCHAR(255) NOT NULL UNIQUE,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS colors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(255) NOT NULL UNIQUE,
-    hex_color VARCHAR(7) DEFAULT \'#4f46e5\'
+    hex_color VARCHAR(7) DEFAULT \'#4f46e5\',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS user_colors (
     user_id INTEGER,
     color_id INTEGER,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (color_id) REFERENCES colors(id),
     PRIMARY KEY (user_id, color_id)
 )');
 
+$pdo->exec('CREATE TABLE IF NOT EXISTS admins (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+)');
+
 $users = [
-    ['name' => 'Uendel Silveira', 'email' => 'uendel.sivleira@gmail.com'],
+    ['name' => 'João Maria', 'email' => 'joao.maria@mail.com'],
 ];
 
 foreach ($users as $user) {
@@ -59,7 +74,7 @@ foreach ($colors as $color) {
 }
 
 $userColors = [
-    ['user_id' => 1, 'color_id' => 3],
+    ['user_id' => 1, 'color_id' => 1],
 ];
 
 foreach ($userColors as $userColor) {
@@ -67,4 +82,14 @@ foreach ($userColors as $userColor) {
     $stmt->execute($userColor);
 }
 
+$defaultAdmin = [
+    'username' => 'Uendel',
+    'email' => 'uendel@admin.com',
+    'password_hash' => password_hash('admin123', PASSWORD_BCRYPT)
+];
+
+$stmt = $pdo->prepare('INSERT INTO admins (username, email, password_hash) VALUES (:username, :email, :password_hash)');
+$stmt->execute($defaultAdmin);
+
 echo '<div class="alert alert-success">Database created successfully!</div>';
+//echo '<div class="alert alert-info">Default admin created - Email: uendel@admin.com | Password: admin123</div>';

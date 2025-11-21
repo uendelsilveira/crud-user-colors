@@ -83,6 +83,45 @@
 		return $stmt->fetchAll(\PDO::FETCH_ASSOC);
 	}
 	
+	public function getColorsByPeriod($startDate, $endDate, $userId = null, $colorId = null) {
+		$sql = '
+			SELECT 
+				u.id as user_id,
+				u.name as user_name,
+				u.email as user_email,
+				c.id as color_id,
+				c.name as color_name,
+				c.hex_color,
+				uc.created_at
+			FROM user_colors uc
+			INNER JOIN users u ON uc.user_id = u.id
+			INNER JOIN colors c ON uc.color_id = c.id
+			WHERE DATE(uc.created_at) >= :start_date 
+			AND DATE(uc.created_at) <= :end_date
+		';
+		
+		$params = [
+			':start_date' => $startDate,
+			':end_date' => $endDate
+		];
+		
+		if ($userId) {
+			$sql .= ' AND u.id = :user_id';
+			$params[':user_id'] = $userId;
+		}
+		
+		if ($colorId) {
+			$sql .= ' AND c.id = :color_id';
+			$params[':color_id'] = $colorId;
+		}
+		
+		$sql .= ' ORDER BY uc.created_at DESC';
+		
+		$stmt = $this->db->prepare($sql);
+		$stmt->execute($params);
+		return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+	}
+	
 	public function count() {
 		$stmt = $this->db->query('SELECT COUNT(*) as total FROM users');
 		return $stmt->fetch(\PDO::FETCH_ASSOC)['total'];
