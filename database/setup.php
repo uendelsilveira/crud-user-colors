@@ -1,8 +1,24 @@
 <?php
+/*
+ By Uendel Silveira
+ Developer Web
+ IDE: PhpStorm
+ Created: 21/11/2025 03:28:16
+*/
+
+
+if (!defined('DB_PATH')) {
+    define('DB_PATH', __DIR__ . '/db.sqlite');
+}
 
 require_once __DIR__ . '/../src/Models/Database.php';
 
 $pdo = \src\Models\Database::getInstance();
+
+
+$pdo->exec('DROP TABLE IF EXISTS user_colors');
+$pdo->exec('DROP TABLE IF EXISTS users');
+$pdo->exec('DROP TABLE IF EXISTS colors');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -12,7 +28,8 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS users (
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS colors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(255) NOT NULL UNIQUE
+    name VARCHAR(255) NOT NULL UNIQUE,
+    hex_color VARCHAR(7) DEFAULT \'#4f46e5\'
 )');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS user_colors (
@@ -24,8 +41,7 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS user_colors (
 )');
 
 $users = [
-    ['name' => 'Uendel Silveira', 'email' => 'uendelsc@gmail.com'],
-    ['name' => 'John Doe', 'email' => 'john.doe@example.com'],
+    ['name' => 'Uendel Silveira', 'email' => 'uendel.sivleira@gmail.com'],
 ];
 
 foreach ($users as $user) {
@@ -34,22 +50,16 @@ foreach ($users as $user) {
 }
 
 $colors = [
-    ['name' => 'Red'],
-    ['name' => 'Green'],
-    ['name' => 'Blue'],
-    ['name' => 'Yellow'],
-    ['name' => 'Purple'],
+    ['name' => 'Blue', 'hex_color' => '#3b82f6'],
 ];
 
 foreach ($colors as $color) {
-    $stmt = $pdo->prepare('INSERT INTO colors (name) VALUES (:name)');
+    $stmt = $pdo->prepare('INSERT INTO colors (name, hex_color) VALUES (:name, :hex_color)');
     $stmt->execute($color);
 }
 
 $userColors = [
-    ['user_id' => 1, 'color_id' => 1],
-    ['user_id' => 1, 'color_id' => 2],
-    ['user_id' => 2, 'color_id' => 3],
+    ['user_id' => 1, 'color_id' => 3],
 ];
 
 foreach ($userColors as $userColor) {
@@ -57,4 +67,4 @@ foreach ($userColors as $userColor) {
     $stmt->execute($userColor);
 }
 
-echo "Database setup complete.\n";
+echo '<div class="alert alert-success">Database created successfully!</div>';

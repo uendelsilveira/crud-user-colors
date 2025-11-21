@@ -6,7 +6,7 @@
 	 Created at: 20/11/25
 	*/
 	
-	define('DB_PATH', __DIR__ . '/../database/database.sqlite');
+	define('DB_PATH', __DIR__ . '/../database/db.sqlite');
 
 
 	if (!file_exists(DB_PATH)) {
@@ -17,6 +17,7 @@
 	function view($path, $data = []) {
 		extract($data);
 		require __DIR__ . '/Views/' . $path;
+		require __DIR__ . '/Views/footer.php';
 	}
 	
 	function redirect($url) {
