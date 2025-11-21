@@ -21,9 +21,18 @@
 		}
 		
 		public static function getInstance() {
-			if (self::$instance === null) {
-				self::$instance = new Database();
+		if (self::$instance === null) {
+			// Don't run setup.php if we're in test mode or if DB_PATH is already defined
+			$dbPath = defined('DB_PATH') ? DB_PATH : __DIR__ . '/../../database/db.sqlite';
+			
+			// Only check and run setup if not in test environment
+			if (!defined('PHPUNIT_TEST') && !file_exists($dbPath) && $dbPath !== ':memory:') {
+				require __DIR__ . '/../../database/setup.php';
 			}
-			return self::$instance->pdo;
+			
+			self::$instance = new \PDO('sqlite:' . $dbPath);
+			self::$instance->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+		}
+		return self::$instance;
 		}
 	}

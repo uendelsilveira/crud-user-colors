@@ -8,11 +8,9 @@
 	
 	define('DB_PATH', __DIR__ . '/../database/db.sqlite');
 
-
-	if (!file_exists(DB_PATH)) {
-		
-		require __DIR__ . '/../database/setup.php';
-	}
+	// Note: Database setup should be run manually via: php database/setup.php
+	// Or will be created automatically on first access if file doesn't exist
+	
 	
 	function view($path, $data = []) {
 		extract($data);
