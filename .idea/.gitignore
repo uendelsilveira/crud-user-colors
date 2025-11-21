@@ -1,0 +1,49 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+
+# Editor-based HTTP Client requests
+/httpRequests/
+
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# Dependencies
+/vendor/
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Caches, logs, temp
+cache/
+logs/
+tmp/
+storage/
+*.log
+.phpunit.result.cache
+coverage/
+
+# SQLite databases
+/src/database/*.sqlite
+/database/*.sqlite
+
+# Uploads (mantenha se não quiser versionar)
+public/uploads/
+uploads/
+
+# Swap files
+*.swp
+*.swo
