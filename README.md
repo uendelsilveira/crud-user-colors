@@ -59,39 +59,64 @@ As funcionalidades abaixo não são obrigatórias, mas contarão pontos extras:
 | 🧭 Padrão de projeto     | Aplicação de padrões de projeto                        |
 | 🖥️ Usabilidade           | Interface simples, funcional e intuitiva               |
 
----
 
-## 📦 Requisitos da Entrega
-
-* Projeto **funcional** em **PHP puro** com **SQLite**;
-* Ao final deste README, adicione:
-
-    * 🧱 Decisões de arquitetura;
-    * 📜 Regras implementadas;
-    * ⚠️ Dificuldades enfrentadas.
-
----
 
 ## ▶️ Execução do Projeto
 
-Para iniciar o servidor embutido do PHP, execute:
+### 1. Instalar Dependências
 
 ```bash
-php -S 0.0.0.0:7070
+composer install
 ```
 
-Depois, acesse no navegador:
+### 2. Criar o Banco de Dados
 
-👉 [http://localhost:7070](http://localhost:7070)
+```bash
+php database/setup.php
+```
+
+Este comando irá:
+- Criar o banco de dados SQLite (`database/db.sqlite`)
+- Criar todas as tabelas necessárias (`users`, `colors`, `user_colors`, `admins`)
+- Inserir dados de exemplo (usuário João Maria com cor Blue)
+- Criar admin padrão para login
+
+### 3. Iniciar o Servidor
+
+```bash
+php -S localhost:7070 -t public
+```
+
+### 4. Acessar a Aplicação
+
+Abra seu navegador e acesse: **http://localhost:7070**
+
+### 5. Fazer Login
+
+Use as credenciais padrão:
+- **Email**: `uendel@admin.com`
+- **Senha**: `admin123`
+
+### 6. Testar Funcionalidades
+
+Após o login, você pode:
+- **Users**: Gerenciar usuários e vincular cores
+- **Colors**: Gerenciar cores disponíveis
+- **Reports**: Gerar relatórios de vinculações por período
+- **Logout**: Clicar no seu nome (canto superior direito) para sair
+
+### 7. Executar Testes (Opcional)
+
+```bash
+# Rodar todos os testes
+./vendor/bin/phpunit --testdox
+
+# Gerar relatório de cobertura
+./vendor/bin/phpunit --coverage-html coverage
+open coverage/index.html
+```
 
 > **Importante:** Certifique-se de que a extensão **SQLite** está instalada e habilitada no seu PHP.
-
----
-
-## 🍀 Boa Sorte!
-
-Use seu conhecimento, explore a documentação e busque soluções criativas.
-Mostre o melhor do seu **raciocínio lógico e domínio de PHP** 🚀
 
 ---
 
