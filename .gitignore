@@ -39,3 +39,6 @@ uploads/
 
 .idea/
 *.iml
+
+# PHPUnit
+phpunit.xml
