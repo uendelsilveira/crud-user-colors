@@ -16,13 +16,38 @@
 	require_once __DIR__ . '/../src/Models/Database.php';
 	require_once __DIR__ . '/../src/Models/User.php';
 	require_once __DIR__ . '/../src/Models/Color.php';
+	require_once __DIR__ . '/../src/Models/Admin.php';
 	require_once __DIR__ . '/../src/Controllers/UserControllers.php';
 	require_once __DIR__ . '/../src/Controllers/ColorController.php';
 	require_once __DIR__ . '/../src/Controllers/DashboardController.php';
+	require_once __DIR__ . '/../src/Controllers/AuthController.php';
+	require_once __DIR__ . '/../src/Controllers/ReportController.php';
 	
 	$action = $_GET['action'] ?? 'dashboard';
 	
-	if (strpos($action, 'color') !== false && $action !== 'colors' && $action !== 'sync_colors') {
+	// Public routes (no authentication required)
+	$publicRoutes = ['login', 'authenticate'];
+	
+	// Check authentication for protected routes
+	if (!in_array($action, $publicRoutes)) {
+		src\Controllers\AuthController::requireAuth();
+	}
+	
+	
+	// Handle authentication routes first
+	if ($action === 'login') {
+		$controller = new src\Controllers\AuthController();
+		$controller->login();
+	} elseif ($action === 'authenticate') {
+		$controller = new src\Controllers\AuthController();
+		$controller->authenticate();
+	} elseif ($action === 'logout') {
+		$controller = new src\Controllers\AuthController();
+		$controller->logout();
+	} elseif ($action === 'reports') {
+		$controller = new src\Controllers\ReportController();
+		$controller->colorsByPeriod();
+	} elseif (strpos($action, 'color') !== false && $action !== 'colors' && $action !== 'sync_colors') {
 		$controller = new src\Controllers\ColorController();
 		switch ($action) {
 			case 'list_color':

@@ -17,18 +17,24 @@
         <div class="nav-links">
             <a href="index.php?action=list_user">Users</a>
             <a href="index.php?action=list_color">Colors</a>
+            <a href="index.php?action=reports">Reports</a>
+            <?php if (isset($_SESSION['admin_username'])): ?>
+                <a href="index.php?action=logout" class="user-logout">
+                    <?= htmlspecialchars($_SESSION['admin_username']) ?> 🚪
+                </a>
+            <?php endif; ?>
         </div>
     </nav>
 
     <main>
         <?php
         if (isset($_SESSION['error'])) {
-            echo '<p style="color: red;">' . $_SESSION['error'] . '</p>';
+            echo '<div class="alert alert-error" style="background: #fee; border: 1px solid #fcc; color: #c00; padding: 15px; border-radius: 8px; margin-bottom: 20px;">' . htmlspecialchars($_SESSION['error']) . '</div>';
             unset($_SESSION['error']);
         }
         if (isset($_SESSION['success'])) {
-            echo '<div class="alert alert-success">' . $_SESSION['success'] . '</div>';
+            echo '<div class="alert alert-success" style="background: #efe; border: 1px solid #cfc; color: #0a0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">' . htmlspecialchars($_SESSION['success']) . '</div>';
             unset($_SESSION['success']);
         }
         ?>
-
+        <!-- Content will be loaded here by views -->
