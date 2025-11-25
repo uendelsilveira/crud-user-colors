@@ -56,6 +56,10 @@
 				$_SESSION['error'] = 'Name and email are required';
 				redirect('index.php?action=create');
 			}
+			if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+				$_SESSION['error'] = 'Invalid email format';
+				redirect('index.php?action=create');
+			}
 			if (!$this->userModel->create(['name' => $name, 'email' => $email])) {
 				$_SESSION['error'] = 'Email already exists';
 				redirect('index.php?action=create');
@@ -81,6 +85,10 @@
 			$email = trim($_POST['email'] ?? '');
 			if ($name === '' || $email === '') {
 				$_SESSION['error'] = 'Name and email are required';
+				redirect('index.php?action=edit&id=' . $id);
+			}
+			if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+				$_SESSION['error'] = 'Invalid email format';
 				redirect('index.php?action=edit&id=' . $id);
 			}
 			if (!$this->userModel->update($id, ['name' => $name, 'email' => $email])) {
