@@ -29,14 +29,27 @@
 			$stmt->execute([':id' => $id]);
 			return $stmt->fetch(\PDO::FETCH_ASSOC);
 		}
+
+		public function findByEmail($email) {
+			$stmt = $this->db->prepare('SELECT * FROM users WHERE email = :email LIMIT 1');
+			$stmt->execute([':email' => $email]);
+			return $stmt->fetch(\PDO::FETCH_ASSOC);
+		}
 		
 		public function create($data) {
+			if ($this->findByEmail($data['email'])) {
+				return false;
+			}
 			$stmt = $this->db->prepare('INSERT INTO users (name, email) VALUES (:name, :email)');
 			$stmt->execute([':name' => $data['name'], ':email' => $data['email']]);
 			return $this->db->lastInsertId();
 		}
 		
 		public function update($id, $data) {
+			$user = $this->findByEmail($data['email']);
+			if ($user && $user['id'] != $id) {
+				return false;
+			}
 			$stmt = $this->db->prepare('UPDATE users SET name = :name, email = :email WHERE id = :id');
 			return $stmt->execute([':name' => $data['name'], ':email' => $data['email'], ':id' => $id]);
 		}

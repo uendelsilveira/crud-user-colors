@@ -56,7 +56,10 @@
 				$_SESSION['error'] = 'Name and email are required';
 				redirect('index.php?action=create');
 			}
-			$this->userModel->create(['name' => $name, 'email' => $email]);
+			if (!$this->userModel->create(['name' => $name, 'email' => $email])) {
+				$_SESSION['error'] = 'Email already exists';
+				redirect('index.php?action=create');
+			}
 			$_SESSION['success'] = 'User created successfully!';
 			redirect('index.php?action=list_user');
 		}
@@ -80,7 +83,10 @@
 				$_SESSION['error'] = 'Name and email are required';
 				redirect('index.php?action=edit&id=' . $id);
 			}
-			$this->userModel->update($id, ['name' => $name, 'email' => $email]);
+			if (!$this->userModel->update($id, ['name' => $name, 'email' => $email])) {
+				$_SESSION['error'] = 'Email already exists';
+				redirect('index.php?action=edit&id=' . $id);
+			}
 			$_SESSION['success'] = 'User updated successfully!';
 			redirect('index.php?action=list_user');
 		}
