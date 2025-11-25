@@ -1,25 +1,7 @@
 {
-    "name": "uendelsilveira/crud-user-colors",
-    "description": "Simple CRUD in pure PHP - Users and Colors",
-    "type": "project",
-    "require": {
-        "php": ">=7.4"
-    },
-    "require-dev": {
-        "phpunit/phpunit": "^9.5"
-    },
     "autoload": {
         "psr-4": {
             "src\\": "src/"
         }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "test": "phpunit",
-        "test-coverage": "phpunit --coverage-html coverage"
     }
 }

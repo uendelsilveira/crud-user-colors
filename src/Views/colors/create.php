@@ -6,11 +6,11 @@
  Created: 21/11/2025 18:51:40
 */
 
-p require_once __DIR__ . '/../layout.php'; ?>
+require_once __DIR__ . '/../layout.php'; ?>
 
 <h1>New Color</h1>
 
-<form action="index.php?action=store_color" method="post">
+<form action="/colors" method="post">
     <label for="name">Color Name:</label>
     <input type="text" name="name" id="name" required>
     
@@ -22,7 +22,7 @@ p require_once __DIR__ . '/../layout.php'; ?>
     </div>
 
     <div class="form-actions">
-        <a href="index.php?action=list_color" class="btn btn-secondary">
+        <a href="/colors" class="btn btn-secondary">
             Back
         </a><button type="submit" class="btn btn-primary">
  Save

@@ -8,13 +8,11 @@
 	
 	namespace src\Controllers;
 	
-	require_once __DIR__ . '/../Models/Color.php';
-	
 	use src\Models\Color;
 	
 	class ColorController
 	{
-		private $colorModel;
+		private Color $colorModel;
 		
 		public function __construct()
 		{
@@ -45,16 +43,21 @@
 		public function store()
 		{
 			$name = trim($_POST['name'] ?? '');
-			$hexColor = trim($_POST['hex_color'] ?? '#4f46e5');
+			$hexColor = trim($_POST['hex_color'] ?? '');
 			
-			if ($name === '') {
-				$_SESSION['error'] = 'Color name is required';
-				redirect('index.php?action=create_color');
+			if ($name === '' || $hexColor === '') {
+				$_SESSION['error'] = 'Color name and hex code are required';
+				redirect('/colors/create');
+			}
+			
+			if (!preg_match('/^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$/', $hexColor)) {
+				$_SESSION['error'] = 'Invalid hex color format. Use #RRGGBB or #RGB.';
+				redirect('/colors/create');
 			}
 			
 			$this->colorModel->create($name, $hexColor);
 			$_SESSION['success'] = 'Color created successfully!';
-			redirect('index.php?action=list_color');
+			redirect('/colors');
 		}
 		
 		public function edit()
@@ -62,7 +65,7 @@
 			$id = intval($_GET['id'] ?? 0);
 			$color = $this->colorModel->find($id);
 			if (!$color) {
-				redirect('index.php?action=list_color');
+				redirect('/colors');
 			}
 			view('colors/edit.php', ['color' => $color]);
 		}
@@ -71,16 +74,21 @@
 		{
 			$id = intval($_POST['id'] ?? 0);
 			$name = trim($_POST['name'] ?? '');
-			$hexColor = trim($_POST['hex_color'] ?? '#4f46e5');
+			$hexColor = trim($_POST['hex_color'] ?? '');
 			
-			if ($name === '') {
-				$_SESSION['error'] = 'Color name is required';
-				redirect('index.php?action=edit_color&id=' . $id);
+			if ($name === '' || $hexColor === '') {
+				$_SESSION['error'] = 'Color name and hex code are required';
+				redirect('/colors/edit?id=' . $id);
+			}
+			
+			if (!preg_match('/^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$/', $hexColor)) {
+				$_SESSION['error'] = 'Invalid hex color format. Use #RRGGBB or #RGB.';
+				redirect('/colors/edit?id=' . $id);
 			}
 			
 			$this->colorModel->update($id, $name, $hexColor);
 			$_SESSION['success'] = 'Color updated successfully!';
-			redirect('index.php?action=list_color');
+			redirect('/colors');
 		}
 		
 		public function delete()
@@ -89,6 +97,6 @@
 			if ($this->colorModel->delete($id)) {
 				$_SESSION['success'] = 'Color deleted successfully!';
 			}
-			redirect('index.php?action=list_color');
+			redirect('/colors');
 		}
 	}

@@ -23,7 +23,7 @@
 		 */
 		public function login(): void
 		{
-			view('login.php');
+			viewAuth('login.php');
 		}
 		
 		/**
@@ -32,7 +32,7 @@
 		public function authenticate(): void
 		{
 			if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-				redirect('index.php?action=login');
+				redirect('/login');
 				return;
 			}
 			
@@ -41,7 +41,7 @@
 			
 			if (empty($email) || empty($password)) {
 				$_SESSION['error'] = 'Please fill in all fields.';
-				redirect('index.php?action=login');
+				redirect('/login');
 				return;
 			}
 			
@@ -52,10 +52,10 @@
 				$_SESSION['admin_username'] = $admin['username'];
 				$_SESSION['admin_email'] = $admin['email'];
 				$_SESSION['success'] = 'Logged in successfully!';
-				redirect('index.php?action=dashboard');
+				redirect('/');
 			} else {
 				$_SESSION['error'] = 'Invalid email or password.';
-				redirect('index.php?action=login');
+				redirect('/login');
 			}
 		}
 		
@@ -69,7 +69,7 @@
 			unset($_SESSION['admin_email']);
 			
 			$_SESSION['success'] = 'Logged out successfully.';
-			redirect('index.php?action=login');
+			redirect('/login');
 		}
 		
 		/**
@@ -88,7 +88,7 @@
 		public static function requireAuth(): void
 		{
 			if (!self::isAuthenticated()) {
-				redirect('index.php?action=login');
+				redirect('/login');
 				exit;
 			}
 		}

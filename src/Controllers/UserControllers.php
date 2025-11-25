@@ -9,10 +9,6 @@
 	
 	namespace src\Controllers;
 	
-	require_once __DIR__ . '/../Models/Database.php';
-	require_once __DIR__ . '/../Models/User.php';
-	require_once __DIR__ . '/../Models/Color.php';
-	
 	use src\Models\User;
 	use src\Models\Color;
 	
@@ -54,18 +50,18 @@
 			$email = trim($_POST['email'] ?? '');
 			if ($name === '' || $email === '') {
 				$_SESSION['error'] = 'Name and email are required';
-				redirect('index.php?action=create');
+				redirect('/users/create');
 			}
 			if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 				$_SESSION['error'] = 'Invalid email format';
-				redirect('index.php?action=create');
+				redirect('/users/create');
 			}
 			if (!$this->userModel->create(['name' => $name, 'email' => $email])) {
 				$_SESSION['error'] = 'Email already exists';
-				redirect('index.php?action=create');
+				redirect('/users/create');
 			}
 			$_SESSION['success'] = 'User created successfully!';
-			redirect('index.php?action=list_user');
+			redirect('/users');
 		}
 		
 		public function edit()
@@ -73,7 +69,7 @@
 			$id = intval($_GET['id'] ?? 0);
 			$user = $this->userModel->find($id);
 			if (!$user) {
-				redirect('index.php?action=list_user');
+				redirect('/users');
 			}
 			view('users/edit.php', ['user' => $user]);
 		}
@@ -85,18 +81,18 @@
 			$email = trim($_POST['email'] ?? '');
 			if ($name === '' || $email === '') {
 				$_SESSION['error'] = 'Name and email are required';
-				redirect('index.php?action=edit&id=' . $id);
+				redirect('/users/edit?id=' . $id);
 			}
 			if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 				$_SESSION['error'] = 'Invalid email format';
-				redirect('index.php?action=edit&id=' . $id);
+				redirect('/users/edit?id=' . $id);
 			}
 			if (!$this->userModel->update($id, ['name' => $name, 'email' => $email])) {
 				$_SESSION['error'] = 'Email already exists';
-				redirect('index.php?action=edit&id=' . $id);
+				redirect('/users/edit?id=' . $id);
 			}
 			$_SESSION['success'] = 'User updated successfully!';
-			redirect('index.php?action=list_user');
+			redirect('/users');
 		}
 		
 		public function delete()
@@ -104,7 +100,7 @@
 			$id = intval($_GET['id'] ?? 0);
 			$this->userModel->delete($id);
 			$_SESSION['success'] = 'User deleted successfully!';
-			redirect('index.php?action=list_user');
+			redirect('/users');
 		}
 		
 		public function colors()
@@ -112,7 +108,7 @@
 			$id = intval($_GET['id'] ?? 0);
 			$user = $this->userModel->find($id);
 			if (!$user) {
-				redirect('index.php?action=list_user');
+				redirect('/users');
 			}
 			
 			$colors = $this->colorModel->all();
@@ -127,6 +123,6 @@
 			$colorIds = array_map('intval', $colorIds);
 			$this->userModel->syncColors($id, $colorIds);
 			$_SESSION['success'] = 'Colors updated successfully!';
-			redirect('index.php?action=list_user');
+			redirect('/users');
 		}
 	}

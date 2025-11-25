@@ -12,7 +12,7 @@ require_once __DIR__ . '/../layout.php'; ?>
     <div class="header-content">
         <h1>Users</h1>
     </div>
-    <a href="index.php?action=create" class="btn btn-primary">
+    <a href="/users/create" class="btn btn-primary">
         New User
     </a>
 </div>
@@ -35,9 +35,9 @@ require_once __DIR__ . '/../layout.php'; ?>
                 <td><?= $user['email'] ?></td>
                 <td><span class="badge"><?= $user['color_count'] ?? 0 ?></span></td>
                 <td>
-                    <a href="index.php?action=edit&id=<?= $user['id'] ?>">Edit</a>
-                    <a href="index.php?action=delete&id=<?= $user['id'] ?>">Delete</a>
-                    <a href="index.php?action=colors&id=<?= $user['id'] ?>">Colors</a>
+                    <a href="/users/edit?id=<?= $user['id'] ?>">Edit</a>
+                    <a href="/users/delete?id=<?= $user['id'] ?>">Delete</a>
+                    <a href="/users/colors?id=<?= $user['id'] ?>">Colors</a>
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -51,7 +51,7 @@ require_once __DIR__ . '/../layout.php'; ?>
     </div>
     <div class="pagination">
         <?php if ($currentPage > 1): ?>
-            <a href="index.php?action=list_user&page=<?= $currentPage - 1 ?>">← Previous</a>
+            <a href="/users?page=<?= $currentPage - 1 ?>">← Previous</a>
         <?php else: ?>
             <span class="disabled">← Previous</span>
         <?php endif; ?>
@@ -60,12 +60,12 @@ require_once __DIR__ . '/../layout.php'; ?>
             <?php if ($i == $currentPage): ?>
                 <span class="current"><?= $i ?></span>
             <?php else: ?>
-                <a href="index.php?action=list_user&page=<?= $i ?>"><?= $i ?></a>
+                <a href="/users?page=<?= $i ?>"><?= $i ?></a>
             <?php endif; ?>
         <?php endfor; ?>
         
         <?php if ($currentPage < $totalPages): ?>
-            <a href="index.php?action=list_user&page=<?= $currentPage + 1 ?>">Next →</a>
+            <a href="/users?page=<?= $currentPage + 1 ?>">Next →</a>
         <?php else: ?>
             <span class="disabled">Next →</span>
         <?php endif; ?>

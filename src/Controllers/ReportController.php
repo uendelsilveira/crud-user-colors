@@ -13,32 +13,32 @@
 	
 	class ReportController
 	{
-		private $userModel;
-		private $colorModel;
+		private User $userModel;
+		private Color $colorModel;
 		
-		public function __construct() {
+		public function __construct()
+		{
 			$this->userModel = new User();
 			$this->colorModel = new Color();
 		}
 		
 		/**
 		 * Display colors linked by period report
+		 *
+		 * @param string|null $startDate
+		 * @param string|null $endDate
 		 */
-		public function colorsByPeriod() {
+		public function colorsByPeriod(?string $startDate = null, ?string $endDate = null)
+		{
 			$results = [];
 			$stats = [];
 			
-			// Get filter parameters
-			$startDate = $_GET['start_date'] ?? '';
-			$endDate = $_GET['end_date'] ?? '';
 			$userId = $_GET['user_id'] ?? null;
 			$colorId = $_GET['color_id'] ?? null;
 			
-			// If dates are provided, fetch results
 			if ($startDate && $endDate) {
 				$results = $this->userModel->getColorsByPeriod($startDate, $endDate, $userId, $colorId);
 				
-				// Calculate statistics
 				$stats = [
 					'total_links' => count($results),
 					'unique_users' => count(array_unique(array_column($results, 'user_id'))),
@@ -46,7 +46,6 @@
 				];
 			}
 			
-			// Get all users and colors for filters
 			$users = $this->userModel->all();
 			$colors = $this->colorModel->all();
 			
@@ -56,8 +55,8 @@
 				'users' => $users,
 				'colors' => $colors,
 				'filters' => [
-					'start_date' => $startDate,
-					'end_date' => $endDate,
+					'start_date' => $startDate ?? '',
+					'end_date' => $endDate ?? '',
 					'user_id' => $userId,
 					'color_id' => $colorId
 				]

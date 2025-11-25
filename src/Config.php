@@ -17,6 +17,11 @@
 		require __DIR__ . '/Views/' . $path;
 		require __DIR__ . '/Views/footer.php';
 	}
+
+	function viewAuth($path, $data = []) {
+		extract($data);
+		require __DIR__ . '/Views/' . $path;
+	}
 	
 	function redirect($url) {
 		header('Location: ' . $url);
