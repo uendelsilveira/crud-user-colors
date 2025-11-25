@@ -6,6 +6,12 @@
 	 Created: 21/11/2025 03:28:16
 	*/
 	
+	/**
+	 * @var int $totalUsers
+	 * @var int $totalColors
+	 * @var float $avgColors
+	 */
+	
 	require_once __DIR__ . '/layout.php'; ?>
 
 <div class="dashboard-container">

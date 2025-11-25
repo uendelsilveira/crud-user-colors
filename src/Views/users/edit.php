@@ -1,4 +1,7 @@
 <?php
+	/**
+	 * @var array $user
+	 */
 	/*
 	 By Uendel Silveira
 	 Developer Web

@@ -1,4 +1,11 @@
 <?php
+	
+	/**
+	 * @var array $user
+	 * @var array $colors
+	 * @var array $userColorIds
+	 */
+	
 	/*
 	 By Uendel Silveira
 	 Developer Web

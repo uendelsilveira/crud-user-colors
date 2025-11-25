@@ -20,10 +20,10 @@ foreach ($routes as $route) {
 }
 
 // Authentication Middleware
-$publicRoutes = ['/login', '/'];
+$publicRoutes = ['/login'];
 $requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-if (!in_array($requestPath, $publicRoutes) && strpos($requestPath, '/login') === false) {
+if (!in_array($requestPath, $publicRoutes)) {
     AuthController::requireAuth();
 }
 

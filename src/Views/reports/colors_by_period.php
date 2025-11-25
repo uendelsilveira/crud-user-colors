@@ -1,4 +1,12 @@
 <?php
+	/**
+	 * @var array $filters
+	 * @var array $users
+	 * @var array $colors
+	 * @var array $results
+	 * @var array $stats
+	 */
+	
 	/*
 	 By Uendel Silveira
 	 Developer Web
